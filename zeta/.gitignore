@@ -1,0 +1,11 @@
+# Older drafts, investigation notes, and build previews.
+/archive/
+
+# LaTeX intermediates; keep the finished PDF under version control.
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

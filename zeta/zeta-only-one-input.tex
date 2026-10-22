@@ -1,0 +1,630 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small A zero-free half-plane for $\zeta(s)$}
+\fancyhead[R]{\small Expository draft}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\NN}{\mathrm N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\an}{\mathfrak n}
+\newcommand{\ad}{\mathfrak d}
+\newcommand{\ap}{\mathfrak p}
+\renewcommand{\aa}{\mathfrak a}
+\newcommand{\ab}{\mathfrak b}
+\newcommand{\Lthree}{L_{-3}}
+\DeclareMathOperator{\Rea}{Re}
+\hypersetup{pdftitle={A zero-free half-plane for zeta(s): an expository note},
+ pdfauthor={Expository draft prepared with Codex},
+ pdfsubject={An expository deduction from one cited sextic mean-square estimate}}
+\title{A zero-free half-plane for $\zeta(s)$: an expository note\\[5pt]
+ \large An elementary deduction from a cited sextic mean-square theorem}
+\author{Expository draft\thanks{The human contribution was the pedagogical
+conception: an accessible zeta-only exposition organised around a single
+essential external theorem. Codex generated the mathematical development
+and draft text.}}
+\date{October 22, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Taking one precisely stated mean-square estimate from OpenAI's
+preprint \emph{The Quasi-Riemann Hypothesis} as an external input, we
+give a zeta-only proof of nonvanishing in $\Rea s>11/12$, at every
+height. The remaining argument is supplied in full. We average over
+all sixth powers in the Eisenstein integers, rather than over prime
+sixth powers. Elementary lattice counting produces a totient weight;
+an absolutely convergent, nonvanishing Euler product removes this
+weight analytically. A Mellin-transform argument then excludes zeros.
+No prime number theorem, prime ideal theorem, general Hecke theory,
+or nonvanishing theorem for Dirichlet $L$-functions is used in this
+deduction. The proof is self-contained relative to the single cited
+estimate and standard undergraduate algebra and complex analysis;
+it is not an elementary proof of that estimate.
+\end{abstract}
+
+\section{The result and the boundary of the proof}
+
+The purpose of this note is pedagogical rather than to improve the
+zero-free region. We retain the exponent $11/12$ because it follows
+from a short sixth-power averaging argument, allowing an accessible
+zeta-only exposition with one explicitly stated external input.
+The stronger bound $7/8$, treated in the related work cited in
+\cite[p.~2]{source}, is not pursued here.
+
+For $\Rea s>1$, let $\zeta(s)=\sum_{m\ge1}m^{-s}$. We use its
+continuation to $\Rea s>0$, recalling an elementary construction in
+Section~\ref{sec:analytic}.
+
+\begin{theorem}\label{thm:main}
+Using the external estimate in Theorem~\ref{thm:input},
+\[
+ \zeta(s)\ne0\qquad
+ \text{for every }s\in\CC\text{ with }\Rea s>11/12,\ s\ne1.
+\]
+The point $s=1$ is a pole. There is no restriction on $\Im s$.
+\end{theorem}
+
+The only research-level result imported here is a special case of
+Proposition~3.1 of \cite{source}. Its proof is not reproduced or
+independently certified by this note. Consequently the zero-free
+assertion has exactly that stated dependency: this is an exposition
+of a deduction from a cited result, not an independent verification
+of the cited preprint's analytic core.
+
+Our proof has three steps. First, sixth-power rows of the mean square
+yield cancellation in a totient-weighted ideal M\"obius sum. Second,
+the Dirichlet series of that sum is a nonvanishing Euler product times
+the reciprocal of an elementary product involving $\zeta$. Third,
+Mellin transformation turns cancellation into a contradiction at
+any putative zero. The number $11/12$ comes from the sixth-power
+map and one application of Cauchy--Schwarz.
+
+\section{Elementary arithmetic and the sextic symbol}\label{sec:arithmetic}
+
+Put $\omega=e^{2\pi i/3}$ and $K=\QQ(\sqrt{-3})$. Its ring of
+integers is $\OO=\ZZ[\omega]$. For $a,b\in\ZZ$,
+\[
+ \NN(a+b\omega)=|a+b\omega|^2=a^2-ab+b^2.
+\]
+We use nonzero integral ideals throughout, including the unit ideal.
+For such an ideal $\aa$, its norm is $\NN\aa=\#(\OO/\aa)$.
+
+\subsection{Principal ideals, units, and factorization}
+
+The norm gives a Euclidean algorithm in $\OO$. Indeed, write any
+$z\in\CC$ as $x+y\omega$ with real $x,y$, and choose integers
+$a,b$ with $|x-a|,|y-b|\le1/2$. Then
+\[
+ |z-(a+b\omega)|^2
+ =(x-a)^2-(x-a)(y-b)+(y-b)^2\le3/4<1.
+\]
+Applying this to a quotient gives division with remainder of smaller
+norm. In particular every nonzero ideal is principal: choose a nonzero
+element of least norm in the ideal and divide every other element by
+it. The remainder must vanish. The Euclidean algorithm also gives
+B\'ezout's identity, hence irreducibles are prime; factorization exists
+by induction on the norm and is unique up to units. This supplies
+unique prime-ideal factorization as well.
+
+The units are $\{\pm1,\pm\omega,\pm\omega^2\}$, as follows by
+solving $a^2-ab+b^2=1$. Multiplication by $\alpha=a+b\omega$ has
+integer matrix
+\[
+ \begin{pmatrix}a&-b\\ b&a-b\end{pmatrix}
+\]
+on the basis $1,\omega$, of determinant $\NN\alpha$. Thus
+$\NN((\alpha))=\NN\alpha$, ideal norms are multiplicative, and
+each nonzero ideal has exactly six generators.
+
+Define the ideal M\"obius function by $\mu_K(\OO)=1$,
+$\mu_K(\aa)=0$ if a prime ideal square divides $\aa$, and
+$\mu_K(\aa)=(-1)^r$ if $\aa$ is a product of $r$ distinct prime
+ideals. Unique factorization gives
+\begin{equation}\label{eq:mobius}
+ \sum_{\ad\mid\aa}\mu_K(\ad)=\ind_{\aa=\OO}.
+\end{equation}
+Let $S$ be the finite set of prime ideals dividing $(6)$. The notation
+$(\aa,S)=1$ means that none of these primes divides $\aa$.
+
+\subsection{Definition and the only character identity we need}
+
+For a prime ideal $\ap\notin S$, put $q=\NN\ap$. Reduction modulo
+$\ap$ identifies the six complex sixth roots of unity with six
+distinct elements of $\OO/\ap$. One can check distinctness directly:
+the norm of the difference of two distinct units has no prime factor
+other than 2 or 3. The quotient is a finite field, so $6\mid(q-1)$.
+For $u\notin\ap$, define $(u/\ap)_6$ as the unique sixth root of
+unity satisfying
+\[
+ \left(\frac{u}{\ap}\right)_6
+ \equiv u^{(q-1)/6}\pmod\ap.
+\]
+Set it equal to zero if $u\in\ap$. For
+$\an=\prod_{\ap\notin S}\ap^{e_\ap}$, set
+\[
+ \chi_\an(u)=\left(\frac{u}{\an}\right)_6
+ =\prod_{\ap\mid\an}\left(\frac{u}{\ap}\right)_6^{e_\ap},
+ \qquad \chi_\OO(u)=1.
+\]
+These functions are multiplicative in the numerator. In particular,
+for every nonzero $v\in\OO$,
+\begin{equation}\label{eq:sixth}
+ \chi_\an(v^6)=\ind_{((v),\an)=1}.
+\end{equation}
+Indeed a nonzero sixth root of unity has sixth power 1, whereas the
+zero extension handles a common prime divisor. No reciprocity law
+or Gauss-sum identity is needed after the external estimate is stated.
+
+\section{The single external estimate}\label{sec:input}
+
+Write $C_c^\infty((0,\infty);\CC)$ for the complex-valued smooth
+functions with compact support in $(0,\infty)$. For such a fixed
+function $W$, define, for $D>0$ and $u\in\OO$,
+\begin{equation}\label{eq:A}
+ A_u(D;W)=\sum_{(\an,S)=1}\mu_K(\an)\chi_\an(u)
+             W\left(\frac{\NN\an}{D}\right).
+\end{equation}
+This is a finite sum.
+
+\begin{theorem}[Cited sextic mean square]\label{thm:input}
+For every fixed $W\in C_c^\infty((0,\infty);\CC)$ and every
+$\eps>0$, uniformly for $D\ge2$,
+\begin{equation}\label{eq:input}
+ \mathcal M(D;W):=
+ \sum_{\substack{u\in\OO\\0<\NN u\le D}}|A_u(D;W)|^2
+ \ll_{W,\eps}D^{2+\eps}.
+\end{equation}
+The row variable $u$ runs over \emph{all} nonzero elements in the
+indicated range, with no squarefree or power-free restriction.
+\end{theorem}
+
+\begin{proof}[Source and specialization]
+Proposition~3.1 of \cite{source}, page~11, with its Hecke character
+$\nu$ set to the trivial character and with $S$ as above, gives
+\begin{equation}\label{eq:original}
+ \sum_{0<\NN u\le D^{1+\vartheta}}|A_u(D;W)|^2
+ \ll_{W,\vartheta,\delta}D^{2+\vartheta+\delta}
+ \qquad(0<\vartheta\le1/10,\ \delta>0).
+\end{equation}
+The source makes the dependence on finitely many derivatives of $W$
+explicit; for a fixed $W$ this is absorbed in the displayed constant.
+Given $\eps>0$, choose
+$\vartheta=\min(1/10,\eps/2)$ and $\delta=\eps/2$.
+Restricting the nonnegative row sum to $\NN u\le D$ proves
+\eqref{eq:input}. This proves only the specialization, not
+\eqref{eq:original}; the latter is the cited input. Its proof is
+completed in Section~5.6 of \cite{source}.
+\end{proof}
+
+In the source, ideal denominators are represented by primary
+generators. Our ideal notation expresses the same residue symbols
+without choosing those generators. Importantly, Theorem~\ref{thm:input}
+is the whole mean-square conclusion of the source, not just its
+Proposition~5.2. It packages the Poisson reductions and iteration
+along with that completed mean-square estimate. All research-level
+input is therefore contained in the single stated estimate.
+
+\section{Lattice counting with a coprimality condition}\label{sec:count}
+
+We now prove all remaining estimates. Write $c=2\pi/\sqrt3$.
+
+\begin{lemma}[Counting elements and ideals]\label{lem:count}
+For every $T>0$,
+\begin{equation}\label{eq:count}
+ V(T):=\#\{v\in\OO:0<\NN v\le T\}=cT+O(\sqrt T).
+\end{equation}
+Consequently the number $J(T)$ of nonzero integral ideals of norm
+at most $T$ is $V(T)/6$ and satisfies $J(T)\ll T$ for $T\ge1$.
+For every $\eta>0$,
+\begin{equation}\label{eq:idealseries}
+ \sum_{\aa}\frac{1}{(\NN\aa)^{1+\eta}}<\infty.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The lattice $\ZZ[\omega]\subset\CC$ has a fundamental parallelogram
+of area $\sqrt3/2$ and bounded diameter. For a disk of radius $R\ge1$,
+the union of cells whose lattice points lie in the disk differs from
+the disk only within a boundary annulus of bounded width. That annulus
+has area $O(R+1)$. Dividing the disk area by the cell area gives
+$cR^2+O(R+1)$ lattice points. Remove the origin and take $R=\sqrt T$.
+For $T\ge1$ this is \eqref{eq:count}. For $0<T<1$, the count is
+zero and $cT=O(\sqrt T)$, so the same estimate holds. The ideal
+count follows from the six generators of each ideal. Finally, the
+contribution of $2^j\le\NN\aa<2^{j+1}$ to \eqref{eq:idealseries}
+is $O(2^{-j\eta})$; summing this geometric series proves convergence.
+\end{proof}
+
+For any nonzero ideal $\an$, define
+\begin{equation}\label{eq:gh}
+ g(\an)=\prod_{\ap\mid\an}\left(1-\frac1{\NN\ap}\right),
+ \qquad
+ h(\an)=\sum_{\ad\mid\an}(\NN\ad)^{-1/2}.
+\end{equation}
+Empty products are 1. The function $g$ is the ideal totient divided
+by the norm, but the product in \eqref{eq:gh} is all that we need.
+
+\begin{lemma}[Coprime lattice points]\label{lem:coprime}
+Uniformly for $Y>0$ and nonzero ideals $\an$,
+\begin{equation}\label{eq:coprime}
+ \#\{v\in\OO:0<\NN v\le Y,\ ((v),\an)=1\}
+ =cYg(\an)+O\bigl(\sqrt Y\,h(\an)\bigr).
+\end{equation}
+Moreover, for $X\ge1$,
+\begin{equation}\label{eq:hsum}
+ \sum_{\NN\an\le X}h(\an)\ll X.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For an ideal $\ad=(d)$, multiplication by $d$ is a bijection from
+$\OO\setminus\{0\}$ to $\ad\setminus\{0\}$ and scales the norm
+by $\NN\ad$. M\"obius inversion and Lemma~\ref{lem:count} give
+\begin{align*}
+ \#\{v:0<\NN v\le Y,\ ((v),\an)=1\}
+ &=\sum_{\ad\mid\an}\mu_K(\ad)V(Y/\NN\ad)\\
+ &=cY\sum_{\ad\mid\an}\frac{\mu_K(\ad)}{\NN\ad}
+   +O\left(\sqrt Y\sum_{\ad\mid\an}(\NN\ad)^{-1/2}\right).
+\end{align*}
+The finite sum in the main term is $g(\an)$ by factorization.
+For the second assertion, write $\an=\ad\ab$ and use $J(T)\ll T$:
+\[
+ \sum_{\NN\an\le X}h(\an)
+ =\sum_{\NN\ad\le X}(\NN\ad)^{-1/2}J(X/\NN\ad)
+ \ll X\sum_{\ad}(\NN\ad)^{-3/2}\ll X.
+\]
+The last series converges by \eqref{eq:idealseries}.
+\end{proof}
+
+\section{Sixth-power averaging and M\"obius cancellation}\label{sec:average}
+
+For fixed $W\in C_c^\infty((0,\infty);\CC)$, put
+\begin{equation}\label{eq:B}
+ B(D;W)=\sum_{(\an,S)=1}\mu_K(\an)g(\an)
+                W\left(\frac{\NN\an}{D}\right).
+\end{equation}
+
+\begin{proposition}[Elementary amplifier]\label{prop:amplify}
+For $D\ge2$,
+\begin{equation}\label{eq:amplify}
+ |B(D;W)|\ll_W
+ D^{-1/12}\mathcal M(D;W)^{1/2}+D^{11/12}.
+\end{equation}
+In particular, Theorem~\ref{thm:input} implies that for every $\eps>0$,
+\begin{equation}\label{eq:cancellation}
+ B(D;W)\ll_{W,\eps}D^{11/12+\eps}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $Y=D^{1/6}$ and average over \emph{all} nonzero elements $v$ with
+$\NN v\le Y$. By \eqref{eq:sixth}, interchange of finite sums, and
+Lemma~\ref{lem:coprime},
+\begin{align}
+ \sum_{0<\NN v\le Y}A_{v^6}(D;W)
+ &=\sum_{(\an,S)=1}\mu_K(\an)W(\NN\an/D)
+       \#\{v:0<\NN v\le Y,\ ((v),\an)=1\}\notag\\
+ &=cY B(D;W)+O_W(D\sqrt Y).\label{eq:averaging}
+\end{align}
+For the error term, if $\operatorname{supp}W\subset[a,b]$ with
+$0<a<b$, only $\NN\an\le bD$ occur, and their $h(\an)$ sum is
+$O_W(D)$ by \eqref{eq:hsum}. Enlarging the constant handles a
+bounded range of $D$ if necessary.
+
+The map $v\mapsto v^6$ is six-to-one on the nonzero Eisenstein
+integers: equality of sixth powers means that the quotient is one
+of the six units. In particular each image has at most six
+preimages, and $\NN(v^6)=(\NN v)^6\le D$. Therefore
+\[
+ \sum_{0<\NN v\le Y}|A_{v^6}(D;W)|^2
+ \le6\mathcal M(D;W).
+\]
+Cauchy--Schwarz and $V(Y)\ll Y$ now give
+\begin{equation}\label{eq:cauchy}
+ \left|\sum_{0<\NN v\le Y}A_{v^6}(D;W)\right|
+ \le V(Y)^{1/2}
+       \left(\sum_{0<\NN v\le Y}|A_{v^6}(D;W)|^2\right)^{1/2}
+ \ll \sqrt{Y\mathcal M(D;W)}.
+\end{equation}
+Combine \eqref{eq:averaging} and \eqref{eq:cauchy}, then divide by
+$cY$. Both the moment term and the counting error acquire the factor
+$Y^{-1/2}=D^{-1/12}$, proving \eqref{eq:amplify}.
+Apply Theorem~\ref{thm:input} with loss $2\eps$ to obtain
+\eqref{eq:cancellation}.
+\end{proof}
+
+\begin{remark}
+This step uses no information about the distribution of prime ideals.
+The price of averaging over all $v$ is the explicit weight $g(\an)$.
+We do not try to remove it from the finite sum. Instead we remove it
+from its Dirichlet series by a holomorphic, nonvanishing factor.
+The sixfold multiplicity above is essential bookkeeping when rows
+are indexed by elements rather than by ideals.
+\end{remark}
+
+\section{Euler products and the only auxiliary \texorpdfstring{$L$}{L}-series}\label{sec:analytic}
+
+In this section $s=\sigma+it$ and $q=\NN\ap$. Initially for
+$\sigma>1$, define
+\[
+ Z_K(s)=\sum_{\aa}(\NN\aa)^{-s}
+       =\prod_{\ap}(1-(\NN\ap)^{-s})^{-1},
+ \qquad
+ Z_S(s)=Z_K(s)\prod_{\ap\in S}(1-(\NN\ap)^{-s}).
+\]
+Absolute convergence follows from Lemma~\ref{lem:count}; the Euler
+product follows by unique factorization. We will continue $Z_S$
+using an elementary factorization, not a continuation theorem for
+general Dedekind or Hecke $L$-functions.
+
+\subsection{The totient correction}
+
+\begin{lemma}[A harmless Euler factor]\label{lem:euler}
+For $\sigma>1$, the absolutely convergent series
+\begin{equation}\label{eq:F}
+ F(s)=\sum_{(\an,S)=1}\frac{\mu_K(\an)g(\an)}{(\NN\an)^s}
+\end{equation}
+satisfies $Z_S(s)F(s)=G(s)$, where
+\begin{equation}\label{eq:G}
+ G(s)=\prod_{\ap\notin S}
+ \left(1+\frac{q^{-s-1}}{1-q^{-s}}\right).
+\end{equation}
+The product $G$ is holomorphic and nowhere zero in $\sigma>0$.
+\end{lemma}
+
+\begin{proof}
+Since $0<g(\an)\le1$, \eqref{eq:F} converges absolutely for
+$\sigma>1$. Its local factor is
+\[
+ 1-(1-q^{-1})q^{-s}
+ =(1-q^{-s})\left(1+\frac{q^{-s-1}}{1-q^{-s}}\right).
+\]
+Multiplication of the absolutely convergent products proves the
+identity. On $\sigma\ge\delta>0$,
+\[
+ \left|\frac{q^{-s-1}}{1-q^{-s}}\right|
+ \le\frac{q^{-1-\delta}}{1-2^{-\delta}},
+ \qquad
+ \sum_{\ap}q^{-1-\delta}<\infty
+\]
+by \eqref{eq:idealseries}. Hence the product is locally uniformly
+convergent in $\sigma>0$. Each factor is nonzero there: its numerator
+is $1-(1-q^{-1})q^{-s}$, and
+$|(1-q^{-1})q^{-s}|<1$; its denominator is also nonzero.
+On each compact subset, the sufficiently late factors admit logarithms
+whose absolute values are bounded by a constant times $q^{-1-\delta}$.
+The logarithmic tail converges, and its exponential cannot vanish.
+Together with the finitely many initial factors this proves both
+holomorphy and nonvanishing.
+\end{proof}
+
+\subsection{An elementary factorization involving \texorpdfstring{$\zeta$}{zeta}}
+
+Define the real character modulo 3 by
+\[
+ \chi_{-3}(m)=
+ \begin{cases}
+ 0,&3\mid m,\\
+ 1,&m\equiv1\pmod3,\\
+ -1,&m\equiv2\pmod3.
+ \end{cases}
+\]
+We need only the following elementary property of its series, not
+any zero-free theorem about it.
+
+\begin{lemma}\label{lem:L}
+The function
+\begin{equation}\label{eq:L}
+ \Lthree(s)=\sum_{m=0}^{\infty}
+       \bigl((3m+1)^{-s}-(3m+2)^{-s}\bigr)
+\end{equation}
+is holomorphic on $\sigma>0$. For $\sigma>1$ it is the usual absolutely
+convergent series $\sum_{n\ge1}\chi_{-3}(n)n^{-s}$, with Euler product
+$\prod_p(1-\chi_{-3}(p)p^{-s})^{-1}$.
+\end{lemma}
+
+\begin{proof}
+For positive real $a<b$,
+$a^{-s}-b^{-s}=s\int_a^b x^{-s-1}\,dx$.
+On any compact subset of $\sigma>0$, the $m$th paired term in
+\eqref{eq:L} is therefore $O((m+1)^{-1-\delta})$ for some
+$\delta>0$. Local uniform convergence proves holomorphy.
+For $\sigma>1$ the regrouping is justified by absolute convergence,
+and complete multiplicativity of $\chi_{-3}$ gives the Euler product.
+\end{proof}
+
+\begin{lemma}\label{lem:factorization}
+For $\sigma>1$,
+\begin{equation}\label{eq:factorization}
+ Z_K(s)=\zeta(s)\Lthree(s).
+\end{equation}
+Consequently $Z_S$ has a meromorphic continuation to $\sigma>0$ given by
+\begin{equation}\label{eq:ZS}
+ Z_S(s)=P(s)\zeta(s)\Lthree(s),
+ \qquad P(s)=\prod_{\ap\in S}(1-(\NN\ap)^{-s}),
+\end{equation}
+and $(s-1)Z_S(s)$ is holomorphic there. The finite product $P(s)$
+is nonzero on $\sigma>0$.
+\end{lemma}
+
+\begin{proof}
+For a rational prime $p\ne3$, reduction gives
+\[
+ \OO/p\OO\cong\mathbb F_p[X]/(X^2+X+1).
+\]
+If $p\equiv1\pmod3$, the multiplicative group of $\mathbb F_p$
+contains two elements of order 3. Thus the polynomial has two
+distinct roots, and $(p)$ splits into two prime ideals of norm $p$.
+If $p\equiv2\pmod3$, it has no root, and $(p)$ is prime of norm
+$p^2$. For $p=3$, the identity $3=-\omega^2(1-\omega)^2$
+shows that there is one ramified prime of norm 3. It follows that
+\[
+ Z_K(s)=(1-3^{-s})^{-1}
+       \prod_{p\equiv1\ (3)}(1-p^{-s})^{-2}
+       \prod_{p\equiv2\ (3)}(1-p^{-2s})^{-1}.
+\]
+These are exactly the Euler factors of $\zeta(s)\Lthree(s)$:
+at an inert prime use $(1-p^{-s})(1+p^{-s})=1-p^{-2s}$.
+This proves \eqref{eq:factorization} by absolute convergence.
+
+For completeness, continuation of $\zeta$ to $\sigma>0$ follows
+from the elementary identity
+\begin{equation}\label{eq:zetacont}
+ \zeta(s)=\frac{s}{s-1}
+          -s\int_1^\infty\{x\}x^{-s-1}\,dx.
+\end{equation}
+For $\sigma>1$, integrate the step function $\lfloor x\rfloor$
+term by term to get
+$\zeta(s)=s\int_1^\infty\lfloor x\rfloor x^{-s-1}\,dx$;
+then write $\lfloor x\rfloor=x-\{x\}$.
+Since $0\le\{x\}<1$, the last integral in \eqref{eq:zetacont}
+is locally uniformly convergent for $\sigma>0$. Thus $\zeta$
+is meromorphic there, with its only pole at 1, of residue 1.
+Lemma~\ref{lem:L} now gives the asserted continuation of $Z_S$.
+Finally, $|(\NN\ap)^{-s}|<1$ for $\sigma>0$, so every factor
+of $P$ is nonzero.
+\end{proof}
+
+The occurrence of $\Lthree$ does not turn this into a proof about all
+Dirichlet $L$-functions. It is one fixed, explicitly defined auxiliary
+function. Only its holomorphy is used. In particular, neither
+$\Lthree(1)\ne0$ nor any theorem asserting nonvanishing of
+$\Lthree(s)$ elsewhere is required.
+
+\section{Mellin transformation and exclusion of every zero}\label{sec:mellin}
+
+For $W\in C_c^\infty((0,\infty);\CC)$, its Mellin transform is
+\[
+ \widehat W(s)=\int_0^\infty W(y)y^s\,\frac{dy}{y},
+ \qquad y^s=\exp(s\log y).
+\]
+Compact support away from zero makes $\widehat W$ entire.
+
+\begin{lemma}\label{lem:mellin}
+Assume the cancellation estimate \eqref{eq:cancellation}. Then
+\begin{equation}\label{eq:M}
+ M_W(s)=\int_0^\infty B(D;W)D^{-s}\,\frac{dD}{D}
+\end{equation}
+is holomorphic in $\Rea s>11/12$. For $\Rea s>1$ it equals
+$\widehat W(s)F(s)$.
+\end{lemma}
+
+\begin{proof}
+If $\operatorname{supp}W\subset[a,b]$ with $0<a<b$, then
+$B(D;W)=0$ for $D<1/b$, because every ideal has norm at least 1.
+On bounded positive $D$ intervals its defining sum is locally finite.
+Let $C$ be a compact subset of $\Rea s>11/12$, and choose
+$\eps>0$ smaller than the distance of $C$ from the boundary line.
+By \eqref{eq:cancellation}, the absolute value of the integrand in
+\eqref{eq:M}, with measure $dD/D$, is at most
+\[
+ O_{W,\eps}\bigl(D^{11/12+\eps-\Rea s}\bigr)
+\]
+for $D\ge2$. This is integrable uniformly on $C$. The same is true
+after multiplying by any fixed power of $\log D$, so differentiation
+under the integral proves holomorphy.
+
+For $\sigma>1$, absolute convergence of the ideal series justifies
+termwise integration. With $y=\NN\an/D$,
+\[
+ \int_0^\infty W(\NN\an/D)D^{-s}\,\frac{dD}{D}
+ =(\NN\an)^{-s}\widehat W(s).
+\]
+Summing proves $M_W(s)=\widehat W(s)F(s)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Theorem~\ref{thm:input} and Proposition~\ref{prop:amplify},
+\eqref{eq:cancellation} holds for every fixed smooth compactly
+supported complex weight. Lemmas~\ref{lem:euler} and \ref{lem:mellin}
+give, initially for $\Rea s>1$,
+\[
+ Z_S(s)M_W(s)=\widehat W(s)G(s).
+\]
+Multiplying by $s-1$ removes the only possible pole. Both sides of
+\begin{equation}\label{eq:identity}
+ (s-1)Z_S(s)M_W(s)=(s-1)\widehat W(s)G(s)
+\end{equation}
+are holomorphic in the connected half-plane $\Rea s>11/12$.
+The identity theorem extends \eqref{eq:identity} throughout it.
+
+Suppose that $\zeta(\rho)=0$ for some $\Rea\rho>11/12$.
+Since 1 is a pole, $\rho\ne1$. Choose a nonzero nonnegative
+$\phi\in C_c^\infty((1,2))$ and put
+\[
+ W(y)=y^{-\rho}\phi(y).
+\]
+This is an allowed fixed complex weight, and
+\begin{equation}\label{eq:nonzeroMellin}
+ \widehat W(\rho)=\int_1^2\phi(y)\,\frac{dy}{y}>0.
+\end{equation}
+By \eqref{eq:ZS}, $Z_S(\rho)=0$: the other factors are holomorphic
+at $\rho$. Evaluating \eqref{eq:identity} at $s=\rho$ gives
+\[
+ 0=(\rho-1)\widehat W(\rho)G(\rho),
+\]
+which is impossible. Indeed $\rho-1\ne0$, \eqref{eq:nonzeroMellin}
+is positive, and $G(\rho)\ne0$ by Lemma~\ref{lem:euler}.
+This excludes every such zero.
+\end{proof}
+
+The argument applies to each fixed putative zero, however large its
+imaginary part. Constants may depend on $W$, hence on $\rho$, without
+affecting the contradiction. We have not claimed a height-uniform
+numerical bound on $1/\zeta(s)$, and none is needed for the asserted
+nonvanishing at every height. Nothing here addresses the boundary
+line $\Rea s=11/12$ itself.
+
+\section{Scope and use in a course}
+
+The quantitative deduction can be summarized without any hidden
+loss of exponent:
+\[
+ \mathcal M(D;W)\ll D^{2+\eps}
+ \quad\Longrightarrow\quad
+ B(D;W)\ll D^{11/12+\eps}
+ \quad\Longrightarrow\quad
+ \zeta(s)\ne0\quad(\Rea s>11/12,\ s\ne1),
+\]
+where the arbitrarily small loss is renamed at each step. Only the
+first estimate is imported. The factor $D^{-1/12}$ in the middle
+step is the square-root saving from $D^{1/6}$ sixth-power parameters;
+the lattice-boundary error has the same exponent $11/12$.
+
+For course use, the prerequisites are basic algebra (unique
+factorization and finite fields) and complex analysis (locally uniform
+convergence and the identity theorem). All specialized arithmetic and
+analytic steps used after the cited estimate have been supplied above.
+The research-level work remains inside that explicitly identified input.
+
+\begin{thebibliography}{1}
+\bibitem{source}
+OpenAI,
+\emph{The Quasi-Riemann Hypothesis},
+preprint, October 5, 2026, 49 pp.
+The sole imported estimate is Proposition~3.1, p.~11, specialized to
+the trivial Hecke character; its proof is completed in Section~5.6.
+\href{https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/build/paper2.tex}{Public source for the October 5, 2026 version}.
+\end{thebibliography}
+
+\end{document}
